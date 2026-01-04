@@ -31,7 +31,7 @@ const Hero: React.FC = () => {
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
         {/* Profile Image Background (Very Dull) */}
         <div
-          className="absolute inset-0 z-0 opacity-[0.3] grayscale contrast-125"
+          className="absolute inset-0 z-0 opacity-[0.15] grayscale brightness-50 contrast-125"
           style={{
             backgroundImage: 'url("/hero-bg.jpg")',
             backgroundSize: 'cover',
