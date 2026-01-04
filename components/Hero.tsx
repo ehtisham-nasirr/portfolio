@@ -17,9 +17,9 @@ const Hero: React.FC = () => {
 
   const letterVariants: Variants = {
     hidden: { opacity: 0, y: 50, rotateX: -90 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       rotateX: 0,
       transition: { type: "spring", damping: 12, stiffness: 100 }
     }
@@ -29,20 +29,31 @@ const Hero: React.FC = () => {
     <section id="about" className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20">
       {/* Dynamic Background Gradient Orbs */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-        <motion.div 
-          animate={{ 
-            x: [0, 100, 0], 
-            y: [0, 50, 0], 
-            scale: [1, 1.2, 1] 
+        {/* Profile Image Background (Very Dull) */}
+        <div
+          className="absolute inset-0 z-0 opacity-[0.15] grayscale brightness-50 contrast-125"
+          style={{
+            backgroundImage: 'url("/hero-bg.jpg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            filter: 'blur(2px) grayscale(100%)'
+          }}
+        ></div>
+
+        <motion.div
+          animate={{
+            x: [0, 100, 0],
+            y: [0, 50, 0],
+            scale: [1, 1.2, 1]
           }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-neon-green/10 rounded-full blur-[120px] mix-blend-screen"
         ></motion.div>
-        <motion.div 
-          animate={{ 
-            x: [0, -100, 0], 
-            y: [0, -50, 0], 
-            scale: [1, 1.3, 1] 
+        <motion.div
+          animate={{
+            x: [0, -100, 0],
+            y: [0, -50, 0],
+            scale: [1, 1.3, 1]
           }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-neon-emerald/10 rounded-full blur-[120px] mix-blend-screen"
@@ -71,7 +82,7 @@ const Hero: React.FC = () => {
           {/* Name - EHTISHAM NASIR */}
           <div className="mb-6 cursor-default">
             <h1 className="text-5xl md:text-7xl lg:text-9xl font-display font-bold tracking-tighter perspective-1000">
-              <motion.span 
+              <motion.span
                 className="inline-block text-white mr-4 hover:text-gray-200 transition-colors"
                 initial="hidden"
                 animate="visible"
@@ -80,7 +91,7 @@ const Hero: React.FC = () => {
               >
                 EHTISHAM
               </motion.span>
-              <motion.span 
+              <motion.span
                 className="inline-block text-neon-green"
                 initial="hidden"
                 animate="visible"
@@ -93,13 +104,13 @@ const Hero: React.FC = () => {
           </div>
 
           <motion.div variants={letterVariants}>
-             <h2 className="mt-4 max-w-3xl mx-auto text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
+            <h2 className="mt-4 max-w-3xl mx-auto text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
               <span className="text-neon-green font-semibold">Software Engineer. </span>
               Cybersecurity. Artificial Intelligence. Full Stack.
-             </h2>
+            </h2>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={letterVariants}
             className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6"
           >
